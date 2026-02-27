@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenVPN Manager Flask Backend
+After=network.target
+
+[Service]
+Type=simple
+User=ian
+WorkingDirectory=/home/ian/openvpn_mgr/backend
+Environment="PATH=/home/ian/openvpn_mgr/backend/.venv/bin"
+ExecStart=/home/ian/openvpn_mgr/backend/.venv/bin/python /home/ian/openvpn_mgr/backend/app/main.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/openvpn_manager_backend.log
+StandardError=append:/var/log/openvpn_manager_backend.log
+
+[Install]
+WantedBy=multi-user.target

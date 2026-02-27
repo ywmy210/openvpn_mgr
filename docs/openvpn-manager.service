@@ -1,0 +1,29 @@
+[Unit]
+Description=OpenVPN Manager Backend Service
+Documentation=https://github.com/your-repo/openvpn_mgr
+After=network.target openvpn@server.service
+Wants=openvpn@server.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/openvpn_mgr/backend
+Environment="PATH=/opt/openvpn_mgr/backend/.venv/bin"
+EnvironmentFile=/opt/openvpn_mgr/backend/.env
+ExecStart=/opt/openvpn_mgr/backend/.venv/bin/python app/main.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=5s
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=openvpn-manager
+
+[Install]
+WantedBy=multi-user.target
